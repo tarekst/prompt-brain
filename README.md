@@ -1,6 +1,6 @@
 # prompt-brain
 
-A Claude Code plugin for working with prompts. **optimize-prompt** analyzes weaknesses, applies best practices, and reconstructs a prompt from scratch with a detailed changelog. **migrate-prompt** takes a prompt tuned for one model and re-tunes it for another, using per-model guides, and explains every change as a model-A → model-B changelog.
+A Claude Code plugin for working with prompts. **optimize-prompt** analyzes weaknesses, applies best practices, and rebuilds the prompt (or fixes an already structured one in place) with a detailed changelog. **migrate-prompt** takes a prompt tuned for one model and re-tunes it for another, using per-model guides, and explains every change as a model-A → model-B changelog.
 
 ## Installation
 
@@ -68,7 +68,7 @@ Paste your prompt after the command. The plugin will:
 1. Parse the prompt's intent and structure
 2. Analyze it against 7 weakness categories
 3. Match best practices for the prompt type
-4. Reconstruct it from scratch
+4. Rebuild it, or fix an already structured prompt in place
 5. Generate a changelog explaining every change
 
 ### Example
@@ -144,7 +144,7 @@ The optimization follows a 5-step algorithm:
 | 1. Parse & Intent Extraction | Decomposes the prompt into 6 dimensions: goal, phases, scope, agent pattern, expected outputs, implicit assumptions |
 | 2. Weakness Analysis | Checks against 7 categories: context, output spec, sequencing, guardrails, success criteria, efficiency, subagent instructions |
 | 3. Best-Practice Matching | Classifies prompt type and selects applicable patterns |
-| 4. Prompt Reconstruction | Rebuilds from scratch with top-down structure and measurable criteria |
+| 4. Prompt Reconstruction | Rebuilds with top-down structure and measurable criteria, or fixes an already structured prompt in place |
 | 5. Changelog Generation | Explains every change as a what->why pair |
 
 Both skills run on Claude Opus 5.5 (see Installation) and adapt their depth to the session's

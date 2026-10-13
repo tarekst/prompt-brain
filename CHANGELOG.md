@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-10-13
+
+optimize-prompt, revised against a sourced review of current prompt-optimization research (automatic prompt optimization, reasoning, self-critique, context engineering, and Anthropic/OpenAI/Google guidance): fewer, calmer, better-grounded changes, a one-pass self-check, and the user asked for what only they know. SKILL.md stays at its word budget (1974 words by the release check's count) because every addition is paid for by a trim.
+
+### Added
+
+- **optimize-prompt: contradiction check** (Category F) — two instructions that cannot both be followed get the priority the original implies, or a Rule 6 placeholder, instead of being copied through for Claude to resolve silently.
+- **optimize-prompt: generic re-checks** (Category F) — a "double-check" line is swapped for a runnable check the task has, else kept. Anthropic reports such lines add cost, not quality, on Claude Opus 5.
+- **optimize-prompt: expected behaviour and chosen defaults** — Category A and Rule 6 ask for a bug's expected behaviour (a placeholder, never a guess), and the "Needs your input" list now also names each number the optimizer chose, marked as a default.
+- **optimize-prompt: third-party content** — prompts that read web pages, issues or mail follow third-party instructions only where the prompt says, and the ask-before question applies above all with third-party input.
+
+### Changed
+
+- **optimize-prompt: grounded weaknesses** — Step 2 quotes the words at fault or names what is missing for each weakness, so severity rests on the prompt, not on priors.
+- **optimize-prompt: one-pass Final Check** — each point is checked once against the original and only failures are changed (no open "fix and re-check" loop). It now also catches half-applied fixes and contradictions the rewrite introduces.
+- **optimize-prompt: rewrite depth** — an already structured original with no CRITICAL weakness gets its fixes in place instead of a rebuild from scratch. "Simple single task" now means a clear approach and one file or output, and gets one block per Rule 2.
+- **optimize-prompt: delegation** — the research branch adds subagents only if asked or for independent, sizeable tracks; subagent briefs get non-overlapping scope.
+- **optimize-prompt: emphasis** — Rule 4 rules out added "You MUST"-style emphasis while the user's own emphasis stays; the skill's intro and Example 2 drop their own capitals.
+- **optimize-prompt: reasoning requests** — the `reasoning_extraction` check also covers scratchpad sections and offers a short explanation, the evidence or an action summary instead; the optimizer never adds a "think step by step" line.
+- **optimize-prompt: Rule 6** leaves the location of existing files to Claude instead of asking the user for it.
+- **README** — optimize-prompt is described as rebuilding the prompt or fixing an already structured one in place.
+
+### Fixed
+
+- **The over-verification note was aimed at the wrong step** — Step 5 told every changelog that an added verification step is "droppable" on Claude Opus 5, and `examples.md` Example 1 repeated it. Anthropic's guidance names generic re-check lines, and Claude Code's best practices recommend a check Claude can run. The note is gone; the generic re-check rule above replaces it.
+
+### Removed
+
+- **optimize-prompt practice rows and lines with no supporting evidence or a duplicate elsewhere** — "Numbered outputs", "Sequencing hints", "Subagent instructions" (now in G's fix) and "No written-out reasoning" (now in F); the code branch's ask-before line (D carries it); D's "invented API signatures" example; the changelog intro and "Group by theme" lines; the input label.
+
 ## [0.8.0] - 2026-10-13
 
 The Claude 5.5 generation and 46 new model guides (29 → 75), both skills pinned to Opus 5.5, an input contract that holds against tag-like text and non-substituting hosts, and release tooling that checks what this repo documents. Also ships the 2026-09-06 model-scan work that was never released under its own version.
@@ -214,6 +244,7 @@ Initial release of prompt-brain.
 - **Maximum effort mode** (`effort: max`) for full model capability
 - **User-invocable only** (`disable-model-invocation: true`) — the skill is never triggered automatically
 
+[0.9.0]: https://github.com/tarekst/prompt-brain/compare/prompt-brain--v0.8.0...prompt-brain--v0.9.0
 [0.8.0]: https://github.com/tarekst/prompt-brain/compare/prompt-brain--v0.7.0...prompt-brain--v0.8.0
 [0.7.0]: https://github.com/tarekst/prompt-brain/compare/prompt-brain--v0.6.0...prompt-brain--v0.7.0
 [0.6.0]: https://github.com/tarekst/prompt-brain/compare/8406af2e0d0cd4b8430f4ac9ccafebe9cdd7bddd...prompt-brain--v0.6.0
